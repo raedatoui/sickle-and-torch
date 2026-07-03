@@ -1,0 +1,17 @@
+# Secrets
+.env
+
+# Generated outputs / backer PII
+data/outputs/
+data/inputs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Tooling / OS
+.idea/
+.DS_Store
+.ruff_cache/

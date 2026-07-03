@@ -1,0 +1,16 @@
+# Secrets (the .env here holds a real DriveThruRPG password)
+.env
+
+# Generated outputs
+data/outputs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Tooling / OS
+.idea/
+.DS_Store
+.ruff_cache/
