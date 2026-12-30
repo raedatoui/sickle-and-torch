@@ -40,9 +40,9 @@ No test suite exists (`tests/` is empty, no test framework/dependency configured
     ├── email_content.py  # subject lines, template names, and CSV-row -> template-variable mappings
     └── cli/               # one module per console-script command, each with argparse + main() -> int
 
-The Mailgun client itself (`MailgunClient`/`MailgunConfig`/`MailgunError`) is **not** in this repo —
-it's imported from the sibling [`mailgun-client`](../mailgun-client/) package, a local `uv` path
-dependency shared with `send-digital-downloads` (`[tool.uv.sources]` in `pyproject.toml`). `template`
+The Mailgun client itself (`MailgunClient`/`MailgunConfig`/`MailgunError`) is **not** in this
+package — it's imported from the sibling [`mailgun-client`](../mailgun-client/) workspace package,
+shared with `digital-downloads` (`{ workspace = true }` in `[tool.uv.sources]`). `template`
 is passed as an explicit argument to `send_template()`, not stored on the config — this app needs
 two different templates (`INVOICE_TEMPLATE` for delivery, `REMINDER_TEMPLATE` for unpaid reminders)
 from `email_content.py`. See that package's CLAUDE.md for the client itself, including why template

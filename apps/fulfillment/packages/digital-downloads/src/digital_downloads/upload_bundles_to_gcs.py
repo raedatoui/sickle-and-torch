@@ -34,7 +34,7 @@ Usage:
     # Positional: the folder of zips to upload.
     # --bucket accepts either a bare name or a gs://bucket/prefix URL.
     python3 upload_bundles_to_gcs.py /path/to/bundles \
-        --bucket gs://typedef/sickle\\&torch \
+        --bucket gs://loreplaypress-downloads/sickle\\&torch \
         --signer-email url-signer@my-project.iam.gserviceaccount.com \
         --expiry 5m
 

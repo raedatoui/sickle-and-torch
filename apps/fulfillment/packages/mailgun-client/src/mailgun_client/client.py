@@ -5,7 +5,7 @@ Thin Mailgun HTTP client shared by the Lore Play Press / Sickle & Torch
 fulfillment apps. Retries with exponential backoff on 429 / 5xx (3 retries).
 
 Template variables are passed as `v:<name>` form fields. This is the
-mechanism confirmed (in production, by send-digital-downloads) to actually
+mechanism confirmed (in production, by digital-downloads) to actually
 substitute into a stored template's `{{ variable }}` placeholders —
 `h:X-Mailgun-Variables` only attaches the JSON as message metadata and does
 not render into the template body.

@@ -27,7 +27,7 @@ Usage:
     python send_delivery_links.py \\
         --csv "/path/to/Digital bundles - bundle_assignments.csv" \\
         --template "sickle & torch delivery" \\
-        --bucket 'gs://typedef/sickle&torch' \\
+        --bucket 'gs://loreplaypress-downloads/sickle&torch' \\
         --signer-email url-signer@api-project-992432653598.iam.gserviceaccount.com \\
         --expiry 7d
 

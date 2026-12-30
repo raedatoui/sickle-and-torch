@@ -1,12 +1,12 @@
 # mailgun-client
 
 Shared Mailgun HTTP client for the Lore Play Press / Sickle & Torch fulfillment apps
-(`invoicing`, `send-digital-downloads`). Retries on 429/5xx, sends template variables via
+(`invoicing`, `digital-downloads`). Retries on 429/5xx, sends template variables via
 `v:<name>` form fields (the mechanism confirmed to substitute into a stored template's
 `{{ variable }}` placeholders).
 
-Consumed as a local `uv` path dependency by sibling apps in this workspace — not published
-anywhere.
+Consumed as a workspace member (`{ workspace = true }`) by sibling packages in this uv workspace —
+not published anywhere.
 
 ```bash
 uv sync

@@ -4,11 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Shared Mailgun HTTP client extracted from `invoicing` and `send-digital-downloads`, which had
-independently implemented near-identical send-with-retry logic. Consumed as a local `uv` path
-dependency (`{ path = "../mailgun-client", editable = true }`) by sibling apps in this workspace —
-this repo has no remote and isn't published anywhere; it only works because those apps are always
-checked out as siblings under `apps/`.
+Shared Mailgun HTTP client extracted from `invoicing` and `digital-downloads` (formerly
+`send-digital-downloads`), which had independently implemented near-identical send-with-retry
+logic. Consumed as a workspace member (`{ workspace = true }` in `[tool.uv.sources]`) by sibling
+packages in this uv workspace — not published anywhere.
 
 ## Commands
 
@@ -27,7 +26,7 @@ One module, `src/mailgun_client/client.py`:
 - `MailgunConfig` — plain dataclass (`domain`, `api_key`, `from_addr`, `reply_to`). `.from_env()`
   reads `MAILGUN_DOMAIN`/`MAILGUN_API_KEY`/`MAILGUN_FROM` (required) and `MAILGUN_REPLY_TO`
   (optional), raising `ValueError` on anything required-but-missing. Callers that source
-  `from_addr`/`domain` from CLI flags instead of env vars (see `send-digital-downloads`) construct
+  `from_addr`/`domain` from CLI flags instead of env vars (see `digital-downloads`) construct
   `MailgunConfig(...)` directly rather than via `from_env()`.
 - `MailgunClient` — takes a caller-owned `httpx.Client` (so callers control the lifecycle /
   `base_url=MAILGUN_BASE` / timeout) plus a `MailgunConfig`. `send_template()` is the only public
@@ -35,7 +34,7 @@ One module, `src/mailgun_client/client.py`:
   backoff (honoring `Retry-After` when present), and raises `MailgunError` on final failure.
 - **Template variables are passed as `v:<name>` form fields, not `h:X-Mailgun-Variables`.** This
   was a real, live discrepancy between the two apps this was extracted from — `invoicing` used
-  `h:X-Mailgun-Variables` and `send-digital-downloads` used `v:`, and only the latter was confirmed
+  `h:X-Mailgun-Variables` and `digital-downloads` used `v:`, and only the latter was confirmed
   (by direct observation of delivered emails) to actually substitute into the template body.
   `h:X-Mailgun-Variables` becomes message metadata but does not render into `{{ variable }}`
   placeholders. Don't reintroduce it without re-verifying against a real send — Mailgun happily

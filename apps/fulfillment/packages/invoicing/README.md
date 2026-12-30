@@ -20,8 +20,8 @@ data/
 └── outputs/        # generated invoices/send-logs/xlsx (gitignored)
 ```
 
-The Mailgun client itself lives in the sibling [`mailgun-client`](../mailgun-client/) package (a
-local `uv` path dependency, shared with `send-digital-downloads`).
+The Mailgun client itself lives in the sibling [`mailgun-client`](../mailgun-client/) workspace
+package, shared with `digital-downloads`.
 
 ## Setup
 
