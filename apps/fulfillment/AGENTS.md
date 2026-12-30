@@ -4,11 +4,13 @@ This file provides guidance to coding agents when working with code in this repo
 
 ## What this is
 
+This folder is `apps/fulfillment` of the Sickle & Torch monorepo. "Root" below means this folder; run `make` and `uv` from here.
+
 A uv workspace monorepo for Lore Play Press / Sickle & Torch backer-fulfillment tooling, formed by
 merging four previously-independent repos: `digital-downloads` (which absorbed the former
 `send-digital-downloads`/`sickle-mailing-tools`), `print`, `invoicing`, and `mailgun-client`. Git
 history was not preserved in the merge — the prior standalone repos live on, untouched, as
-`apps/_archive-*` siblings one level up, kept only as a reference/backup.
+`apps/_archive-*` in the Lore Play Press folder that holds this repository, kept only as a reference/backup.
 
 Each package still has its own `pyproject.toml`, `src/<package>/`, `data/{inputs,outputs}`,
 `.env`/`.env.example`, `.gitignore`, and `README.md`/`CLAUDE.md` — read the package's own

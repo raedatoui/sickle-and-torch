@@ -8,6 +8,7 @@ This file provides guidance to coding agents when working with code in this repo
 
 - `apps/web`: Next.js 16 static export (`output: 'export'`) on Firebase Hosting.
 - `apps/mailing`: Python 3.13 Firebase Function `join_the_mob` (codebase `sickle-mailing`), which adds an address to a Mailgun list.
+- `apps/fulfillment`: Python tools (uv workspace) for the Kickstarter's backers: digital downloads, print files, invoices. Dormant. It has its own `AGENTS.md` and `Makefile`, and stays out of Biome, the Docker images and `pnpm verify`.
 - `infra/`: the deploy script.
 - `docker/`, `compose.yaml`, `e2e/`: the local stack and its Playwright tests.
 
@@ -23,6 +24,7 @@ pnpm format       # Biome format
 pnpm check        # Biome lint and format with auto-fix
 pnpm test         # Vitest, then the Python tests (needs uv)
 pnpm verify       # lint, types and unit tests
+pnpm test:fulfillment # lint and tests of apps/fulfillment
 pnpm stack:test   # browser tests in Docker
 ```
 
@@ -132,6 +134,12 @@ apps/web/
 - `templates/`: the confirmation email. Mailgun holds the copy that is sent.
 - `tests/`: `unittest` with mocked `requests`. They must never reach Mailgun. They are left out of the deploy.
 - `.env` (not in Git): `MAILGUN_API_KEY`, `SERVICE_ACCOUNT`.
+
+## Fulfillment (`apps/fulfillment`)
+
+- Read `apps/fulfillment/AGENTS.md` before working there.
+- Never run its console scripts or its send, upload or invoice `make` targets: they reach real backers and accounts.
+- `data/inputs/` of `digital-downloads` and `invoicing` holds backers' names and addresses. It is not in Git; keep it that way. The tools' history was joined to this one in December 2026 without those files.
 
 ## Dependencies
 

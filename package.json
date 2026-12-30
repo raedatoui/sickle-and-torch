@@ -13,6 +13,7 @@
         "typecheck": "tsc --noEmit && pnpm --recursive run typecheck",
         "test": "vitest run && pnpm test:mailing",
         "test:mailing": "uv run --no-project --python 3.13 --with-requirements apps/mailing/requirements.txt python -B -m unittest discover -s apps/mailing/tests -t apps/mailing",
+        "test:fulfillment": "make -C apps/fulfillment check",
         "verify": "pnpm lint && pnpm typecheck && pnpm test",
         "stack:up": "docker compose up --build --detach --wait --remove-orphans",
         "stack:down": "docker compose down --volumes",

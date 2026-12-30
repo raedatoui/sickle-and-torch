@@ -2,8 +2,8 @@
 .env
 *.local
 
-# PII export (real backer → reward mapping)
-data/inputs/bundle_assignments.csv
+# Backers' records: exports, trackers and the backer → reward mapping. Never commit them.
+data/inputs/
 
 # Generated outputs (includes multi-hundred-MB zips — never commit)
 data/outputs/

@@ -7,6 +7,8 @@
 **/*service-account*.json
 **/.firebaserc
 e2e/.auth
+# Backers' records. The stack does not use it.
+apps/fulfillment
 
 .git
 .hosting

@@ -14,6 +14,7 @@
             "!**/.next",
             "!**/emailTemplates",
             "!apps/mailing/templates",
+            "!apps/fulfillment",
             "!**/next-env.d.ts",
             "!**/venv",
             "!**/.firebase",

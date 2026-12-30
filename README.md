@@ -9,7 +9,7 @@ This is the companion site for **Sickle & Torch**, a tabletop RPG rules expansio
 
 ## Project Structure
 
-This repository is a monorepo containing both the frontend application and the backend mailing list service.
+This repository is a monorepo containing the website, the backend mailing list service and the backer fulfillment tools.
 
 ### 1. Website (`apps/web`)
 
@@ -48,6 +48,10 @@ The frontend communicates with the mailing list service via **Firebase Callable 
 3.  **The Payload:** The frontend sends a JSON object containing the `email`, which the Python backend receives, validates, and processes via the Mailgun API.
 4.  **The Response:** The Python function returns a structured JSON response (status codes and messages) that the React component uses to update the UI state (e.g., showing "JOINED!" or "Invalid email").
 
+### 3. Fulfillment (`apps/fulfillment`)
+
+Python command-line tools for the Kickstarter's backers: digital downloads, print files and PayPal invoices. It is a uv workspace with its own `Makefile`, and nothing here deploys it. Its commands reach real backers and accounts: read `apps/fulfillment/AGENTS.md` first.
+
 ---
 
 ## Commands
@@ -61,6 +65,7 @@ Needs Node 26.15.1 (`.nvmrc`), pnpm 10.26.2 and [uv](https://docs.astral.sh/uv/)
 | `pnpm build:web` | Static export to `apps/web/out` |
 | `pnpm check` | Lint and format, with fixes |
 | `pnpm test` | Vitest for the website, unittest for the function. No call reaches Mailgun |
+| `pnpm test:fulfillment` | Lint and tests of the fulfillment tools. Not part of `pnpm verify`, so they never hold up a deploy |
 | `pnpm verify` | Lint, types and unit tests. Every deploy runs this first |
 | `pnpm stack:up` | The website in Docker at http://sickleandtorch.localhost |
 | `pnpm stack:down` | Stops it |
@@ -76,6 +81,8 @@ A deploy stops if one of these is missing:
 - `apps/web/src/app/fonts/`: `Cambria.woff2` and `OldNewspaperTypes.woff2`.
 - `apps/web/.env.local`: `NEXT_PUBLIC_FIREBASE_*` and `NEXT_PUBLIC_RECAPTCHA_SITE_KEY`.
 - `apps/mailing/.env`: `MAILGUN_API_KEY` and `SERVICE_ACCOUNT`.
+
+The fulfillment tools also need a `.env` in each of `apps/fulfillment/packages/{digital-downloads,invoicing,print}/`, and `data/inputs/` in the first two. Those two folders hold backers' names and addresses and must never be committed.
 
 The Firebase CLI also needs a virtual environment to deploy the function:
 
