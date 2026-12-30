@@ -1,7 +1,7 @@
 .DEFAULT_GOAL := help
 ARGS ?=
 
-.PHONY: help setup lint format \
+.PHONY: help setup lint format test check \
         digital-downloads.build-zips digital-downloads.build-bundles \
         digital-downloads.upload-gcs digital-downloads.send-delivery-links \
         print.pod-prep print.cover-place \
@@ -21,6 +21,11 @@ lint: ## Ruff-check the whole workspace in one pass
 
 format: ## Ruff-format the whole workspace
 	uv run ruff format .
+
+test: ## Run every package's tests, on invented data and without network
+	uv run --all-packages pytest
+
+check: lint test ## Lint, then tests
 
 # --- digital-downloads --------------------------------------------------------
 digital-downloads.build-zips: ## Build per-backer digital deliverable zips
