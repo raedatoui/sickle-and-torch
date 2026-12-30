@@ -40,7 +40,7 @@ Run via `uv run <command>` (defined in `pyproject.toml`):
 | `invoice-build-dashboard` | Build the customer dashboard xlsx in `data/outputs/` |
 | `invoice-generate` | Create one PayPal invoice per row (`--send` to also email; `--dry-run` to simulate) |
 | `invoice-send` | Deliver pay links via Mailgun from a generated invoices CSV |
-| `invoice-send-one` | One-off Mailgun send (edit the recipient block at the top of the module) |
+| `invoice-send-one` | One-off Mailgun send (set the recipient in `.env`: `RECIPIENT_*`) |
 | `invoice-download` | Read-only: dump every PayPal invoice to JSON + flattened CSV |
 | `invoice-list-unpaid` | Read-only: pull every PayPal invoice with status=SENT to a CSV |
 | `invoice-send-reminders` | Email a reminder for each row in an unpaid-invoices CSV, via a separate Mailgun template |

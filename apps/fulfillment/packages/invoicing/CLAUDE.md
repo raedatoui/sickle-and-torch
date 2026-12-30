@@ -25,7 +25,7 @@ A small Python CLI toolkit that bills Kickstarter backers of the "Sickle & Torch
 | `invoice-build-dashboard` | ETL: raw export → `data/outputs/Sickle_Torch_Customer_Dashboard.xlsx` |
 | `invoice-generate` | Core pipeline: `backers.csv` → one PayPal invoice per row → invoices CSV (`--send` to also email in the same pass, `--dry-run` to simulate) |
 | `invoice-send` | Delivers pay links via Mailgun from a generated invoices CSV, de-duped against a send-log CSV |
-| `invoice-send-one` | One-off Mailgun send (edit the hardcoded recipient in the module) |
+| `invoice-send-one` | One-off Mailgun send (set the recipient in `.env`: `RECIPIENT_*`) |
 | `invoice-download` | Read-only: dumps every PayPal invoice to JSON + flattened CSV |
 | `invoice-list-unpaid` | Read-only: dumps every PayPal invoice with status=SENT to a CSV |
 | `invoice-send-reminders` | Emails a reminder (separate template) for each row in an unpaid-invoices CSV, de-duped against its own reminder-log CSV |
