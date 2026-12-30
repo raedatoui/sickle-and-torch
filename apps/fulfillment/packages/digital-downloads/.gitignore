@@ -1,0 +1,21 @@
+# Secrets
+.env
+*.local
+
+# PII export (real backer → reward mapping)
+data/inputs/bundle_assignments.csv
+
+# Generated outputs (includes multi-hundred-MB zips — never commit)
+data/outputs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Tooling / OS
+.idea/
+.DS_Store
+.ruff_cache/
