@@ -37,7 +37,7 @@
 
 ### 3. Code Quality (Biome)
 - Use **Biome** for all linting and formatting.
-- **Command**: `npm run check` (runs both lint and format).
+- **Command**: `pnpm check` (runs both lint and format).
 - **Rules**:
   - Indentation: 4 spaces.
   - Quotes: Single quotes.
@@ -46,10 +46,10 @@
 ## Development Workflow
 
 ### Commands
-- **Start Dev Server**: `npm run dev` (http://localhost:3000)
-- **Lint & Format**: `npm run check` (Auto-fixes issues)
-- **Build Production**: `npm run build` (Outputs to `/out`)
-- **Preview Production**: `npm run start`
+- **Start Dev Server**: `pnpm dev` (http://localhost:3000)
+- **Lint & Format**: `pnpm check` (Auto-fixes issues)
+- **Build Production**: `pnpm build:web` (Outputs to `apps/web/out`)
+- **Preview Production**: `pnpm stack:up` (Docker, under the Hosting rules)
 
 ### Directory Structure
 ```
@@ -76,6 +76,6 @@ public/                 # Static assets (images, fonts)
 ```
 
 ## AI Agent Behavior Rules
-- **Shell Commands**: ABSOLUTELY NO shell command execution of ANY KIND (git, npm, system, build, etc.) is permitted unless explicitly requested by the user. Do not run `npm run build` or `npm run check` unless specifically asked.
+- **Shell Commands**: ABSOLUTELY NO shell command execution of ANY KIND (git, npm, system, build, etc.) is permitted unless explicitly requested by the user. Do not run `pnpm build:web` or `pnpm check` unless specifically asked.
 - **File Editing**: Always read the file first. Maintain the existing code style (4 spaces, single quotes).
 - **Static Export**: Always remember that this is a static site (no SSR/API). Use `<img>` tags for images.

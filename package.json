@@ -1,0 +1,32 @@
+{
+    "name": "sickleandtorch",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "packageManager": "pnpm@10.26.2+sha512.0e308ff2005fc7410366f154f625f6631ab2b16b1d2e70238444dd6ae9d630a8482d92a451144debc492416896ed16f7b114a86ec68b8404b2443869e68ffda6",
+    "scripts": {
+        "dev": "pnpm --filter sickle-n-torch run dev",
+        "build:web": "pnpm --filter sickle-n-torch run build",
+        "lint": "biome lint .",
+        "format": "biome format --write .",
+        "check": "biome check --write .",
+        "typecheck": "tsc --noEmit && pnpm --recursive run typecheck",
+        "test": "vitest run && pnpm test:mailing",
+        "test:mailing": "uv run --no-project --python 3.13 --with-requirements apps/mailing/requirements.txt python -B -m unittest discover -s apps/mailing/tests -t apps/mailing",
+        "verify": "pnpm lint && pnpm typecheck && pnpm test",
+        "stack:up": "docker compose up --build --detach --wait --remove-orphans",
+        "stack:down": "docker compose down --volumes",
+        "stack:test": "bash scripts/stack-test.sh",
+        "deploy:web": "bash infra/deploy.sh web",
+        "deploy:mailing": "bash infra/deploy.sh mailing"
+    },
+    "devDependencies": {
+        "@biomejs/biome": "catalog:",
+        "@playwright/test": "catalog:",
+        "@types/node": "catalog:",
+        "firebase-tools": "catalog:",
+        "jsdom": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:"
+    }
+}

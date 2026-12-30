@@ -7,7 +7,21 @@
     },
     "files": {
         "ignoreUnknown": false,
-        "includes": ["**", "!**/out", "!**/node_modules", "!**/.next", "!**/emailTemplates"],
+        "includes": [
+            "**",
+            "!**/out",
+            "!**/node_modules",
+            "!**/.next",
+            "!**/emailTemplates",
+            "!apps/mailing/templates",
+            "!**/next-env.d.ts",
+            "!**/venv",
+            "!**/.firebase",
+            "!**/.hosting",
+            "!**/firebase.stack.json",
+            "!**/test-results",
+            "!**/playwright-report"
+        ],
         "maxSize": 26214400
     },
     "formatter": {

@@ -1,7 +1,7 @@
 {
     "hosting": {
         "site": "sickleandtorch",
-        "public": "out",
+        "public": "apps/web/out",
         "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
         "rewrites": [
             {
@@ -20,5 +20,14 @@
                 ]
             }
         ]
-    }
+    },
+    "functions": [
+        {
+            "source": "apps/mailing",
+            "codebase": "sickle-mailing",
+            "disallowLegacyRuntimeConfig": true,
+            "ignore": ["venv", ".git", "firebase-debug.log", "firebase-debug.*.log", "*.local", "tests"],
+            "runtime": "python313"
+        }
+    ]
 }

@@ -11,7 +11,7 @@ This is the companion site for **Sickle & Torch**, a tabletop RPG rules expansio
 
 This repository is a monorepo containing both the frontend application and the backend mailing list service.
 
-### 1. Frontend (`/frontend`)
+### 1. Website (`apps/web`)
 
 The landing page is a static site designed to showcase the project and collect email signups.
 
@@ -21,15 +21,7 @@ The landing page is a static site designed to showcase the project and collect e
 *   **Tooling:** [Biome](https://biomejs.dev/) for linting and formatting.
 *   **Hosting:** Deployed as a static export (`output: 'export'`) to **Firebase Hosting**.
 
-**Key Commands:**
-```bash
-cd frontend
-npm run dev      # Start development server
-npm run check    # Run Biome lint & format
-npm run build    # Build for production
-```
-
-### 2. Mailing List Service (`/mailing`)
+### 2. Mailing List Service (`apps/mailing`)
 
 The backend service handles email validation, subscription management, and notifications.
 
@@ -42,8 +34,8 @@ The backend service handles email validation, subscription management, and notif
 The service receives requests from the frontend, sanitizes and validates the email address, checks against the Mailgun mailing list, and handles the subscription process. It also sends a confirmation email to the user.
 
 **Key Files:**
-*   `mailing/sickle-mailing/main.py`: Main function logic.
-*   `mailing/sickle-mailing/.env`: Local environment variables (API keys, etc.).
+*   `apps/mailing/main.py`: Main function logic.
+*   `apps/mailing/.env`: Local environment variables (API keys, etc.).
 
 ---
 
@@ -55,3 +47,47 @@ The frontend communicates with the mailing list service via **Firebase Callable 
 2.  **The Call:** Inside `SubscribeForm.tsx`, we use the `httpsCallable` SDK method to invoke the `join_the_mob` function by name.
 3.  **The Payload:** The frontend sends a JSON object containing the `email`, which the Python backend receives, validates, and processes via the Mailgun API.
 4.  **The Response:** The Python function returns a structured JSON response (status codes and messages) that the React component uses to update the UI state (e.g., showing "JOINED!" or "Invalid email").
+
+---
+
+## Commands
+
+Needs Node 26.15.1 (`.nvmrc`), pnpm 10.26.2 and [uv](https://docs.astral.sh/uv/) for the Python tests. Run everything from the root.
+
+| Command | What it does |
+|---|---|
+| `pnpm install` | Installs the Node dependencies |
+| `pnpm dev` | Website at http://localhost:3000 |
+| `pnpm build:web` | Static export to `apps/web/out` |
+| `pnpm check` | Lint and format, with fixes |
+| `pnpm test` | Vitest for the website, unittest for the function. No call reaches Mailgun |
+| `pnpm verify` | Lint, types and unit tests. Every deploy runs this first |
+| `pnpm stack:up` | The website in Docker at http://sickleandtorch.localhost |
+| `pnpm stack:down` | Stops it |
+| `pnpm stack:test` | Browser tests in Docker |
+| `pnpm deploy:web` | Website to Firebase Hosting, site `sickleandtorch` |
+| `pnpm deploy:mailing` | The `sickle-mailing` function |
+
+## Files that are not in Git
+
+A deploy stops if one of these is missing:
+
+- `apps/web/public/`: images.
+- `apps/web/src/app/fonts/`: `Cambria.woff2` and `OldNewspaperTypes.woff2`.
+- `apps/web/.env.local`: `NEXT_PUBLIC_FIREBASE_*` and `NEXT_PUBLIC_RECAPTCHA_SITE_KEY`.
+- `apps/mailing/.env`: `MAILGUN_API_KEY` and `SERVICE_ACCOUNT`.
+
+The Firebase CLI also needs a virtual environment to deploy the function:
+
+```bash
+python3.13 -m venv apps/mailing/venv
+apps/mailing/venv/bin/pip install -r apps/mailing/requirements.txt
+```
+
+## Docker stack
+
+`compose.yaml` builds the static export and serves it under the Hosting rules in `firebase.json`, without any cloud access. `pnpm stack:up` takes port 80, so stop another project's stack first. `pnpm stack:test` publishes no ports. The images and fonts must be in the checkout.
+
+The function is not in the stack. Playwright answers its call, stands in for the reCAPTCHA script, and blocks App Check, analytics and every other outside request.
+
+A pass does not prove that the function runs, that App Check accepts the site, that Mailgun answers, or that the real `.env.local` values are right.

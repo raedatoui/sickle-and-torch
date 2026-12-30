@@ -1,0 +1,26 @@
+# Credentials and private records never enter an image.
+**/.env*
+**/*.pem
+**/*.key
+**/credentials*.json
+**/client_secret*.json
+**/*service-account*.json
+**/.firebaserc
+e2e/.auth
+
+.git
+.hosting
+firebase.stack.json
+**/node_modules
+**/.next
+**/out
+**/.pnpm-store
+**/.firebase
+**/.idea
+**/.claude
+**/test-results
+**/*.log
+**/*.tsbuildinfo
+**/.DS_Store
+**/venv
+**/__pycache__

@@ -2,17 +2,23 @@
 **/node_modules
 
 # next.js
-frontend/.next/
-frontend/out/
-frontend/src/app/fonts
-frontend/public/
-frontend/.firebase/
-frontend/next-env.d.ts
+apps/web/.next/
+apps/web/out/
+apps/web/src/app/fonts
+apps/web/public/
+.firebase/
+next-env.d.ts
+*.tsbuildinfo
 
 # mailing
-mailing/venv/
-mailing/__pycache__/
-mailing/.idea/
+venv/
+__pycache__/
+
+# Docker stack and Playwright
+.hosting/
+firebase.stack.json
+test-results/
+playwright-report/
 
 # misc
 .DS_Store
@@ -22,3 +28,5 @@ mailing/.idea/
 *.env.local
 **/.env.local
 .env
+firebase-debug.log*
+firebase-debug.*.log*
