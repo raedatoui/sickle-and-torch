@@ -15,7 +15,7 @@ A small Python CLI toolkit that bills Kickstarter backers of the "Sickle & Torch
 
     uv run <command>                 # any console-script entry point below
 
-No test suite exists (`tests/` is empty, no test framework/dependency configured). The `--dry-run` flags on the billing/email scripts are the substitute for real verification — they simulate the full flow with placeholder ids/URLs and make no external calls.
+`make test` from the workspace root runs `tests/`, which covers the CSVs, amounts and email variables. The PayPal and send commands have no test: the `--dry-run` flags on the billing/email scripts are the substitute — they simulate the full flow with placeholder ids/URLs and make no external calls.
 
 ### CLI entry points (`pyproject.toml [project.scripts]`, all `invoicing.cli.*:main`)
 

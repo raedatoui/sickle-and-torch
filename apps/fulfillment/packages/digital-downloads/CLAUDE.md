@@ -64,8 +64,9 @@ existing blobs without re-uploading (use when URLs have expired but the zips hav
 and the named Mailgun stored template (e.g. `"sickle & torch delivery"`) must already exist in the
 Mailgun dashboard — the script only *sends against* it, never creates/edits it.
 
-There is no test suite yet (`tests/` is empty). `tester.py` is a throwaway manual script for
-one-off Mailgun sends, not a pytest test, and isn't wired into `pyproject.toml` scripts.
+`make test` from the workspace root runs `tests/`, which covers the zip and bundle building. The
+upload and send commands have no test. `tester.py` is a throwaway manual script for one-off Mailgun
+sends, not a pytest test, and isn't wired into `pyproject.toml` scripts.
 
 ## Architecture
 
@@ -132,9 +133,10 @@ raising — a zip is still built with whatever's available.
 
 ### Data files
 
-- `data/inputs/` holds the BackerKit export CSV, production tracker (not gitignored),
-  `bundle_assignments.csv` (real, PII-bearing backer→reward map, gitignored), and
-  `test_bundle_assignments.csv` (single-recipient dry-run fixture, committed).
+- `data/inputs/` (gitignored — holds backers' records) has the BackerKit export CSV, production
+  tracker, `bundle_assignments.csv` (real, PII-bearing backer→reward map), and
+  `test_bundle_assignments.csv` (single-recipient dry-run fixture). A fresh clone has none of them;
+  the fixture is one row under the header `Email,Zip filename,Backer name`.
 - `data/outputs/` (gitignored — includes multi-hundred-MB zips) holds generated zips and
   fulfillment CSVs.
 

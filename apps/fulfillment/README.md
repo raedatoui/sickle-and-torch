@@ -48,5 +48,5 @@ make format    # uv run ruff format .
   secrets and generated artifacts stay scoped to the package that owns them.
 - `mailgun-client` is a workspace member (`{ workspace = true }` in `[tool.uv.sources]`), consumed
   by both `digital-downloads` and `invoicing`.
-- This repo's history starts fresh from the merge — see each package's own `CLAUDE.md` for
-  architecture notes carried over from its prior standalone repo.
+- This workspace's history is part of this repository's, from the merge of the four packages on.
+  Their earlier history is in the old standalone repos (see `AGENTS.md`).

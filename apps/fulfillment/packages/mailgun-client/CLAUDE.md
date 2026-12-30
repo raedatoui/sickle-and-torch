@@ -16,8 +16,8 @@ uv sync
 uv run ruff check .
 ```
 
-No test suite. There's no `.env` here either — callers own their own Mailgun credentials and pass
-them into `MailgunConfig`.
+`make test` from the workspace root runs `tests/`, against a mocked transport. There's no `.env`
+here — callers own their own Mailgun credentials and pass them into `MailgunConfig`.
 
 ## Architecture
 

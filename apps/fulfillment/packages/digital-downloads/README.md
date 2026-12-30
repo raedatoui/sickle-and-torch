@@ -27,8 +27,8 @@ src/digital_downloads/
 └── assets/templates/          # design-source HTML (delivery email + newsletter drafts).
                                 #   *source only* — scripts reference Mailgun stored templates by name.
 data/
-├── inputs/    # BackerKit export CSV, production tracker, bundle_assignments.csv (PII, gitignored),
-│              # test_bundle_assignments.csv (single-recipient dry-run fixture, committed)
+├── inputs/    # BackerKit export CSV, production tracker, bundle_assignments.csv (PII),
+│              # test_bundle_assignments.csv (single-recipient dry-run fixture) — all gitignored
 └── outputs/   # generated zips + fulfillment CSVs (gitignored)
 ```
 

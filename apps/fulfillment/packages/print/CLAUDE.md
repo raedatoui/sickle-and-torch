@@ -27,9 +27,9 @@ uv run cover-place "data/inputs/MyCover.pdf" \
     --prefix MyBook_7x10 --pdfx
 ```
 
-No test suite exists yet (`tests/` is empty). Verification is manual: run the CLI against a PDF
-in `data/inputs/` and inspect the output in `data/outputs/` (e.g. open in a PDF viewer, check
-page sizes match trim+bleed math).
+`make test` from the workspace root runs `tests/`, which covers the page-size math. Checking real
+output is manual: run the CLI against a PDF in `data/inputs/` and inspect the output in
+`data/outputs/` (e.g. open in a PDF viewer, check page sizes match trim+bleed math).
 
 `gs` (Ghostscript) and `pdftoppm`/poppler are shelled out to via `subprocess`/`pdf2image` — not
 pip-installable, must be present on PATH.

@@ -21,6 +21,7 @@ test-results/
 playwright-report/
 
 # misc
+**/.claude/settings.local.json
 .DS_Store
 **/.DS_Store
 .idea/
