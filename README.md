@@ -56,7 +56,7 @@ Python command-line tools for the Kickstarter's backers: digital downloads, prin
 
 ## Commands
 
-Needs Node 26.15.1 (`.nvmrc`), pnpm 10.26.2 and [uv](https://docs.astral.sh/uv/) for the Python tests. Run everything from the root.
+Needs Node 26.15.1 (`.nvmrc`), pnpm 12.31.0 and [uv](https://docs.astral.sh/uv/) for the Python tests. Run everything from the root.
 
 | Command | What it does |
 |---|---|
